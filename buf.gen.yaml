@@ -1,0 +1,19 @@
+version: v1
+plugins:
+  - plugin: buf.build/protocolbuffers/go
+    out: generated/go
+    opt: paths=source_relative
+  
+  - plugin: buf.build/connectrpc/go
+    out: generated/go
+    opt: paths=source_relative
+  
+  - plugin: buf.build/protocolbuffers/js
+    out: generated/js
+    opt: 
+      - import_style=commonjs
+      - binary
+  
+  - plugin: buf.build/connectrpc/es
+    out: generated/js
+    opt: target=js+dts

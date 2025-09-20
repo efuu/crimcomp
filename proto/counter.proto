@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package counter.v1;
+
+option go_package = "crimson/generated/go/proto;counterv1";
+
+service CounterService {
+  rpc IncrementCounter(IncrementCounterRequest) returns (IncrementCounterResponse);
+  rpc GetCounter(GetCounterRequest) returns (GetCounterResponse);
+}
+
+message IncrementCounterRequest {}
+
+message IncrementCounterResponse {
+  int64 value = 1;
+}
+
+message GetCounterRequest {}
+
+message GetCounterResponse {
+  int64 value = 1;
+}
